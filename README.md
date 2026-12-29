@@ -1,89 +1,71 @@
 # GTA VI Recomp — Community Performance Benchmarks
 
-Independent performance testing of community-developed GTA VI Recomp projects and launcher forks on real-world PC hardware.
+Independent, build-level performance testing of community-developed GTA VI Recomp projects on real PC hardware.
 
-The goal of this project is to provide reproducible benchmark data, compare different engine implementations, and help developers and users understand performance, stability, memory usage, and hardware limitations.
+The purpose of this repository is to document what specific builds actually do on a specific test system: performance, frame pacing, memory use, stability, and compatibility. It is not a promotional ranking of launcher forks.
 
-**All results are based on actual testing. No estimated or fabricated benchmark figures are included.**
+## Latest report
 
-## Test System
+**[Preliminary Build-Level Performance Report: Coroq FPS First vs. Suspect Classic FPS Mode On](reports/2026-12-29-coroq-suspect-classic/README.md)**
+
+The December 29, 2026 report documents:
+- Coroq 1.5.1 using its built-in six-zone benchmark.
+- Suspect Classic 3.1.0 using its in-game 60-second F10 benchmark, with FPS Mode On.
+- All three recorded Suspect runs, the Coroq zone breakdown, supplementary Coroq DLSS Balanced + FG 2x runs, CSV data, and charts.
+
+**Important:** Coroq and Suspect used different benchmark methods, durations, and scenes. The results are descriptive observations, not a strict A/B test and not proof of a universal performance winner.
+
+## Test system
 
 | Component | Specification |
 |---|---|
 | CPU | AMD Ryzen 7 2700X |
-| GPU | MSI GeForce RTX 2070 SUPER Gaming X 8GB |
-| RAM | 16GB DDR4-3200 (2×8GB) |
+| GPU | MSI GeForce RTX 2070 SUPER Gaming X, 8 GB |
+| RAM | 16 GB DDR4-3200 (2×8 GB), dual-channel |
 | Motherboard | ASUS PRIME B450-PLUS |
-| CPU Cooler | Noctua NH-U9S |
+| CPU cooler | Noctua NH-U9S |
 | Storage | NVMe SSD |
-| Operating System | Windows 10 22H2 |
-| Power Supply | Thermalright TP-1000 |
+| Operating system | Windows 10 22H2 |
+| NVIDIA driver in the latest report | 621.47 |
 
-## Project Scope
+These results describe one system and should not be generalized to all RTX 2070 SUPER PCs or other hardware.
 
-This project focuses on performance testing and comparison of community Recomp implementations and launcher forks.
+## Project scope
 
-The planned comparison includes:
-
-- Suspect
-- Larp More Better (LMB)
+The test programme covers community Recomp implementations and launcher forks, including:
+- Coroq
+- Suspect (Classic and Native, where the relevant feature exists)
 - Vodka Continued
+- Larp More Better (LMB)
 
-Both Native and Classic rendering implementations will be evaluated where supported.
+Other projects may be added when a build is sufficiently stable and relevant to the test hardware.
 
-The project does not assume that different engines or rendering backends are directly equivalent. Their configurations and limitations will be documented separately.
+## Benchmark methodology
 
-## Benchmark Methodology
+Where practical, tests use the same hardware, operating system, output resolution, upscaler mode, graphics settings, and driver. Shader preparation and initial loading are allowed to finish before measurements.
 
-To make comparisons as consistent as possible, tests will follow a common procedure:
+When different projects provide different built-in benchmark tools, their results are documented separately. Differences in scene, route, duration, frame-time calculation, exclusions, and instrumentation are explicitly noted.
 
-- Use the same hardware and operating system.
-- Keep resolution and upscaling settings consistent when comparing equivalent rendering modes.
-- Use the same benchmark scene and route wherever possible.
-- Allow shader compilation and initial loading to finish before measurements.
-- Record benchmark results over a consistent measurement period.
-- Repeat tests when necessary to account for variations in traffic, weather, and scene complexity.
+Real rendered FPS and Frame Generation output FPS are always reported separately. A generated output rate must not be presented as the underlying rendering rate.
 
 ## Metrics
 
-The following metrics will be collected where available:
+Metrics are collected where each benchmark exposes them:
+- Average rendered FPS and generated/output FPS
+- 1% Low and 0.1% Low
+- P95/P99 frame time and longest frame
+- Hitches and freezes
+- GPU and CPU utilisation, including busiest-thread data where available
+- RAM and VRAM use
 
-| Metric | Description |
-|---|---|
-| Average FPS | Average real rendering performance |
-| Generated FPS | Displayed FPS with Frame Generation |
-| 1% Low | Performance during slower frames |
-| 0.1% Low | Performance during the slowest frames |
-| P99 Frametime | 99th percentile frame time |
-| Worst Frame | Longest recorded frame time |
-| Stutters / Hitches | Observed interruptions during testing |
-| GPU Usage | GPU utilization |
-| VRAM Usage | Video memory consumption |
-| RAM Usage | System memory consumption |
-| CPU Usage | Overall and busiest-thread utilization |
+## Existing historical data
 
-Real FPS and Frame Generation output will always be reported separately.
-
-## Benchmark Results
-
-Results will be added after the corresponding tests are completed and reviewed.
-
-Planned sections:
-
-1. Native Engine Comparison
-2. Classic Engine Comparison
-3. Frame Generation Comparison
-4. Memory Usage and Stability
-5. Overall Findings
-
-No final ranking will be published until comparable tests have been completed.
+[CLASSIC_BENCHMARKS.md](CLASSIC_BENCHMARKS.md) preserves an earlier Suspect Classic 3.0.0 / Vodka Continued snapshot from December 28, 2026. It is historical and should not be merged with the December 29, 2026 report, which tests different builds, settings, and benchmark methods.
 
 ## Transparency
 
-This is an independent community benchmark project.
+All conclusions are limited to the exact builds, hardware, driver, settings, and benchmark conditions recorded. The project does not use developer marketing claims or advertised performance figures as benchmark evidence.
 
-Results represent the tested hardware, software versions, settings, and test conditions. They should not be interpreted as universal performance figures for every system.
+Screenshots and raw result files will be added when available and suitable for redistribution. No universal ranking is claimed.
 
-Screenshots, configuration details, benchmark logs, and version information will be included where available.
-
-**Last updated:** December 28, 2026
+**Last updated:** December 29, 2026
