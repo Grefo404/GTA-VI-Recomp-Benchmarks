@@ -1,6 +1,8 @@
-# Classic Engine — Performance Benchmarks
+> **Historical snapshot — December 28, 2026.** The measurements below refer to Suspect Classic 3.0.0 and an earlier test setup. They are preserved as originally recorded and are **not** the current Coroq 1.5.1 vs. Suspect Classic 3.1.0 comparison. See the [December 29, 2026 build-level report](reports/2026-12-29-coroq-suspect-classic/README.md) for the latest study and its methodology limitations.
 
-This document contains performance measurements collected on the test system described in the main README.
+# Classic Engine — Historical Performance Benchmarks
+
+This document preserves an earlier set of performance measurements collected on the test system described in the main README.
 
 ## Test Hardware
 
@@ -9,7 +11,7 @@ This document contains performance measurements collected on the test system des
 - RAM: 16GB DDR4-3200
 - OS: Windows 10 22H2
 
-## Benchmark Results
+## Historical Benchmark Results
 
 | Metric | Suspect Classic | Vodka Continued 1.1.3 Stable |
 |---|---:|---:|
@@ -23,7 +25,7 @@ This document contains performance measurements collected on the test system des
 | P99 Frametime | 43.7–44.4 ms | 43.9 ms |
 | VRAM Usage | 5.6–6.1 GB | 6.1 GB |
 
-## Engine-Specific Settings
+## Engine-Specific Settings Recorded at the Time
 
 ### Suspect Classic
 
@@ -52,23 +54,19 @@ This document contains performance measurements collected on the test system des
 - Object Distance: 0.75
 - Ray Tracing: No separate launcher option available
 
-The distance and density settings listed above were the same in both tests. Vodka's launcher does not expose a separate Ray Tracing toggle.
+The distance and density settings above were recorded as the same in both tests. Vodka's launcher did not expose a separate Ray Tracing toggle.
 
-## Preliminary Observations
+## Historical Observations
 
-In the available benchmark runs, Suspect Classic demonstrated higher real and generated FPS, as well as better 1% and 0.1% low results.
+In the earlier recorded runs, Suspect Classic demonstrated higher real and generated FPS, as well as better 1% and 0.1% low results.
 
-However, these results should be treated as preliminary because scene conditions and benchmark runs were not fully synchronized.
+These were preliminary observations. Scene conditions and benchmark runs were not fully synchronized; the results do not establish a universal performance ranking.
 
-FPS Mode was enabled in Suspect Classic and is therefore explicitly documented as part of its test configuration.
-
-The results do not establish a universal performance ranking between the projects.
-
-## Benchmark Limitations
+## Limitations
 
 - Traffic density and weather may vary between runs.
-- Results can depend on the exact scene and camera movement.
+- Results depend on the exact scene and camera movement.
 - Different engine implementations may use different rendering paths.
 - Frame Generation output is not equivalent to real rendering FPS.
 
-Further repeated tests under identical conditions are needed for a definitive comparison.
+This historical record is retained for continuity. Consult the latest report before making current comparisons.
