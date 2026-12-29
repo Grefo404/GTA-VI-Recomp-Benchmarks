@@ -1,0 +1,10 @@
+Report title: Preliminary Build-Level Performance Report — Coroq FPS First vs. Suspect Classic FPS Mode On
+Report date: 2026-12-29
+Coroq build: 1.5.1
+Suspect engine: Classic 3.1.0
+Suspect build ID: f5bfc5cd15
+Test GPU: MSI GeForce RTX 2070 SUPER Gaming X 8GB
+Test CPU: AMD Ryzen 7 2700X
+Test OS: Windows 10 22H2
+NVIDIA driver: 621.47
+Comparison status: preliminary; benchmark methods differ
